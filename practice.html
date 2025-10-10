@@ -3,9 +3,457 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <link href='https://fonts.googleapis.com/css?family=Poppins' rel='stylesheet'>
+    <title>Banjulo - Responsive</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary-color: #2C3E50;
+            --secondary-color: #E65100;
+            --accent-color: #FFE5D7;
+            --text-dark: #25292A;
+            --text-light: #51595A;
+            --bg-light: #F2F5F6;
+            --bg-card: #FFF9F6;
+            --container-padding: 1rem;
+            --section-padding: 3rem 0;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--container-padding);
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary-color);
+            padding: 1rem 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            flex: 0 0 auto;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            margin: 0 1rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ccc;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--secondary-color);
+            border: 2px solid var(--accent-color);
+            border-radius: 20px;
+            padding: 0.6rem 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--bg-light);
+            padding: var(--section-padding);
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 2rem;
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .hero-text h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        .hero-image {
+            max-width: 600px;
+        }
+
+        /* Section Styling */
+        section {
+            padding: var(--section-padding);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            padding: 2rem;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .card p {
+            color: var(--text-light);
+            flex-grow: 1;
+        }
+
+        /* Mission & Vision Sections */
+        .mission-vision {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .mission-item, .vision-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .mission-text, .vision-text {
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .mission-text h2, .vision-text h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .mission-text p, .vision-text p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .highlight {
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        .mission-image, .vision-image {
+            max-width: 300px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        /* Media Queries */
+        @media (min-width: 768px) {
+            :root {
+                --container-padding: 2rem;
+            }
+
+            .hero-content {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+
+            .hero-text {
+                flex: 1;
+            }
+
+            .hero-image {
+                flex: 1;
+            }
+
+            .mission-item, .vision-item {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+
+            .mission-text, .vision-text {
+                text-align: left;
+            }
+
+            .vision-item {
+                flex-direction: row-reverse;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.7rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 1.7rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
 </head>
 <body>
-    
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <a href="#">
+                        <img src="./assets/logo.png" alt="Banjulo Logo">
+                    </a>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#">How it works</a></li>
+                    <li><a href="#">About us</a></li>
+                    <li><a href="#">Contact us</a></li>
+                </ul>
+                <button class="btn-primary">Join as a seller</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>About Banjulo.com</h1>
+                    <p>Banjulo is a digital marketplace that connects Gambian sellers with local and global buyers.</p>
+                </div>
+                <div class="hero-image">
+                    <img src="./assets/logo.1.png" alt="Banjulo Marketplace">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who We Are Section -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <h2>Who are we?</h2>
+                <p>We bring together local sellers, artisans, and service providers with buyers both at home and across the diaspora.</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <img class="card-icon" src="/assets/logo5.png" alt="Global Marketplace">
+                    <h3>Global Marketplace</h3>
+                    <p>Connecting Gambians with a Platform for Buying, Selling, and Growing Businesses. Banjulo.com brings together individuals, small businesses, and service providers to easily connect with customers.</p>
+                </div>
+                <div class="card">
+                    <img class="card-icon" src="/assets/logo.3.png" alt="Supporting Local Commerce">
+                    <h3>Supporting Local Commerce</h3>
+                    <p>Promote and Boost Gambian Businesses.</p>
+                </div>
+                <div class="card">
+                    <img class="card-icon" src="/assets/logo6.png" alt="Empowering Sellers">
+                    <h3>Empowering Sellers</h3>
+                    <p>Enable Anyone to Grow Their Business. Whether you're selling household items, offering services, or running a business, Banjulo empowers everyone to reach their audience.</p>
+                </div>
+                <div class="card">
+                    <img class="card-icon" src="/assets/logo7.png" alt="Community Building">
+                    <h3>Community Building</h3>
+                    <p>Creating a Space for Gambians to Buy and Sell Together. Foster a community that connects sellers and buyers across The Gambia, making local commerce more accessible for all.</p>
+                </div>
+                <div class="card">
+                    <img class="card-icon" src="/assets/logo8.png" alt="Driving Economic Growth">
+                    <h3>Driving Economic Growth</h3>
+                    <p>Banjulo encourages sustainable growth by providing a platform for businesses and individuals to succeed.</p>
+                </div>
+                <div class="card">
+                    <img class="card-icon" src="/assets/logo9.png" alt="Quality and Trust">
+                    <h3>Quality and Trust</h3>
+                    <p>Ensuring Secure and Reliable Transactions. Provide a safe and trustworthy environment where buyers can find authentic, high-quality products and services.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section>
+        <div class="container">
+            <div class="mission-vision">
+                <div class="mission-item">
+                    <div class="mission-text">
+                        <h2>Our Mission</h2>
+                        <p><span class="highlight">Banjulo.com</span> aims to revolutionize e-commerce in The Gambia by empowering local artisans, individuals and businesses to drive economic growth through innovative solutions.</p>
+                    </div>
+                    <div class="mission-image">
+                        <img src="/assets/logo10.png" alt="Our Mission">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section>
+        <div class="container">
+            <div class="cards-grid">
+                <div class="card">
+                    <img class="card-icon" src="/assets/logo11.png" alt="Empower Artisans & Businesses">
+                    <h3>Empower Artisans & Businesses</h3>
+                    <p>Empower Gambian artisans, individuals, and businesses by offering them a platform to sell their products and services locally and globally.</p>
+                </div>
+                <div class="card">
+                    <img class="card-icon" src="/assets/logo12.png" alt="Preserve Culture">
+                    <h3>Preserve Culture</h3>
+                    <p>Showcase and preserve Gambian culture while providing an online space for all types of products.</p>
+                </div>
+                <div class="card">
+                    <img class="card-icon" src="/assets/logo13.png" alt="Drive Growth">
+                    <h3>Drive Growth</h3>
+                    <p>Promote economic growth by facilitating digital commerce in The Gambia</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section>
+        <div class="container">
+            <div class="mission-vision">
+                <div class="vision-item">
+                    <div class="vision-text">
+                        <h2>Our Vision</h2>
+                        <p>To be the leading e-commerce platform in The Gambia, empowering individuals and businesses to succeed while showcasing the country's vibrant culture and opportunities.</p>
+                    </div>
+                    <div class="vision-image">
+                        <img src="/assets/logo14.png" alt="Our Vision">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Banjulo.com. All rights reserved.</p>
+        </div>
+    </footer>
 </body>
 </html>
